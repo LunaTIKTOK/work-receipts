@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub acceptance : ℕ → ℕ → ℕ → ℕ → ℕ
+acceptance evidence binding expected reported =
+    cond (ltb evidence 1) 0
+    (cond (ltb 1 evidence) 0
+    (cond (ltb binding 1) 0
+    (cond (ltb 1 binding) 0
+    (cond (ltb expected reported) 0
+    (cond (ltb reported expected) 0 1)))))

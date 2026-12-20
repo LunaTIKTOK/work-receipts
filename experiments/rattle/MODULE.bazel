@@ -1,0 +1,2 @@
+module(name = "work_receipts_rattle_pilot")
+bazel_dep(name = "rattle")

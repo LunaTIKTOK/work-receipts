@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+/// Decision only. The caller must establish the evidence and binding flags
+/// independently. Unknown flag values are rejected, not treated as true.
+#[total]
+pub fn accept(evidence: u8, binding: u8, expected: u8, reported: u8) -> u8
+    ensures { result ≡ specs.acceptance evidence binding expected reported }
+{
+    if reported < expected { return 0; }
+    if expected < reported { return 0; }
+    if binding < 1 { return 0; }
+    if 1 < binding { return 0; }
+    if evidence < 1 { return 0; }
+    if 1 < evidence { return 0; }
+    1
+}

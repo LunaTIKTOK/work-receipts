@@ -1,0 +1,48 @@
+name: Rattle verifier pilot
+on:
+  push:
+    branches: [rattle-pilot]
+permissions: {}
+jobs:
+  proof-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RATTLE_REV: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+      COMPILER_SHA: f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+      ARCHIVE_SHA: 05c736b843a8db2713e532f3c047bb35ba4d3f7d05e24341dc5c36dc4b74af8d
+    steps:
+      - name: Fetch only the approved public revision
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --no-tags --depth 1 https://github.com/LunaTIKTOK/work-receipts.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check the Python reference (not a proof)
+        run: python3 -B experiments/rattle/check_reference.py
+      - name: Get pinned upstream source and matching community compiler
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/rattle-src"
+          git init -q "$src"
+          git -C "$src" fetch -q --no-tags --depth 1 https://github.com/anthropics/rattle.git "$RATTLE_REV"
+          git -C "$src" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$RATTLE_REV"
+          archive="$RUNNER_TEMP/compiler.tar.zst"
+          curl --fail --silent --show-error --location --retry 2 --max-time 150 -o "$archive" https://github.com/CS21B043/rattle-bench/releases/download/rattle-3237c1496/rattle-3237c1496-x86_64-linux.tar.zst
+          printf '%s  %s\n' "$ARCHIVE_SHA" "$archive" | sha256sum -c -
+          tar --zstd -tf "$archive" > "$RUNNER_TEMP/compiler-members"
+          mapfile -t files < <(grep -E '^[a-zA-Z0-9._-]+/rattle$' "$RUNNER_TEMP/compiler-members")
+          test "${#files[@]}" -eq 1
+          mkdir -p "$src/rattle/build"
+          bin="$src/rattle/build/rattle"
+          tar --zstd -xOf "$archive" "${files[0]}" > "$bin"
+          printf '%s  %s\n' "$COMPILER_SHA" "$bin" | sha256sum -c -
+          chmod 755 "$bin"
+      - name: Run the normal verified Rattle build
+        working-directory: experiments/rattle
+        run: |
+          set -euo pipefail
+          command -v bazel
+          bazel build --jobs=2 --override_module=rattle="$RUNNER_TEMP/rattle-src/rattle" //:receipt_gate
