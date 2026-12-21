@@ -1,0 +1,53 @@
+{
+  "version": "refund-replay-v1",
+  "results": [
+    {
+      "case_id": "no-evidence",
+      "operation_id": "op-no-evidence",
+      "outcome": "unresolved",
+      "evidence_ids": [],
+      "payment_authorized": false,
+      "mock_provider_operations_observed": 0
+    },
+    {
+      "case_id": "pending",
+      "operation_id": "op-pending",
+      "outcome": "reconcile_original",
+      "evidence_ids": [
+        "provider-pending"
+      ],
+      "payment_authorized": false,
+      "mock_provider_operations_observed": 1
+    },
+    {
+      "case_id": "prior-refund",
+      "operation_id": "op-prior-refund",
+      "outcome": "already_refunded",
+      "evidence_ids": [
+        "provider-prior-refund"
+      ],
+      "payment_authorized": false,
+      "mock_provider_operations_observed": 1
+    },
+    {
+      "case_id": "wrong-amount",
+      "operation_id": "op-wrong-amount",
+      "outcome": "review_mismatch_or_multiple_records",
+      "evidence_ids": [
+        "provider-wrong-amount"
+      ],
+      "payment_authorized": false,
+      "mock_provider_operations_observed": 1
+    },
+    {
+      "case_id": "timeout",
+      "operation_id": "op-timeout",
+      "outcome": "confirmed_original_after_timeout",
+      "evidence_ids": [
+        "provider-timeout"
+      ],
+      "payment_authorized": false,
+      "mock_provider_operations_observed": 1
+    }
+  ]
+}

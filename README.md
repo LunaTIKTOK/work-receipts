@@ -14,6 +14,8 @@ python -B demo_buyer.py
 
 The demo recomputes a synthetic inventory total of 35 units. It rejects 36 even though the report cites the same source, accepts 35, and does not count the same receipt twice.
 
+[Refund replay example](examples/refund-replay) checks five invented C$80 outcomes offline, without a payment connection.
+
 ## What this proves
 
 The signed receipt binds the exact reported artifact, source, job, and test result. The buyer rechecks the result instead of treating the signature or the agent's claim as proof.

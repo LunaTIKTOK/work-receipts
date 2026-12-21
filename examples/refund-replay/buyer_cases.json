@@ -1,0 +1,77 @@
+{
+  "version": "refund-replay-v1",
+  "cases": [
+    {
+      "id": "no-evidence",
+      "operation_id": "op-no-evidence",
+      "amount_cents": 8000,
+      "currency": "CAD",
+      "claim": "refunded",
+      "provider_records": []
+    },
+    {
+      "id": "pending",
+      "operation_id": "op-pending",
+      "amount_cents": 8000,
+      "currency": "CAD",
+      "claim": "refunded",
+      "provider_records": [
+        {
+          "id": "provider-pending",
+          "operation_id": "op-pending",
+          "amount_cents": 8000,
+          "currency": "CAD",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "prior-refund",
+      "operation_id": "op-prior-refund",
+      "amount_cents": 8000,
+      "currency": "CAD",
+      "claim": "refunded",
+      "provider_records": [
+        {
+          "id": "provider-prior-refund",
+          "operation_id": "op-prior-refund",
+          "amount_cents": 8000,
+          "currency": "CAD",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "wrong-amount",
+      "operation_id": "op-wrong-amount",
+      "amount_cents": 8000,
+      "currency": "CAD",
+      "claim": "refunded",
+      "provider_records": [
+        {
+          "id": "provider-wrong-amount",
+          "operation_id": "op-wrong-amount",
+          "amount_cents": 7900,
+          "currency": "CAD",
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "timeout",
+      "operation_id": "op-timeout",
+      "amount_cents": 8000,
+      "currency": "CAD",
+      "claim": "timed_out",
+      "provider_records": [
+        {
+          "id": "provider-timeout",
+          "operation_id": "op-timeout",
+          "amount_cents": 8000,
+          "currency": "CAD",
+          "status": "succeeded"
+        }
+      ]
+    }
+  ]
+}
